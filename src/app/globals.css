@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
+/* `light:` utilities apply only in the bright theme (data-theme="light" on the page wrapper) */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050d09;
+  --foreground: #eef5f0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-nunito);
+
+  /* Site palette: switches between dark and bright (see .d1 below) */
+  --color-d1-bg: var(--d1-bg);
+  --color-d1-surface: var(--d1-surface);
+  --color-d1-deep: var(--d1-deep);
+  --color-d1-text: var(--d1-text);
+  --color-d1-accent: var(--d1-accent);
+  --color-d1-accent-soft: var(--d1-accent-soft);
+  --color-d1-on-accent: var(--d1-on-accent);
+  /* brand greens (logo, headline gradients) */
+  --color-d1-green: var(--d1-green);
+  --color-d1-green-deep: var(--d1-green-deep);
+  --color-d1-green-bright: var(--d1-green-bright);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Brand palette: Green Orchid greens. Dark is the default theme; data-theme="light" gives the bright one.
+ * accent       = main brand green (buttons, lines, labels)
+ * accent-soft  = text-friendly green (highlights, prices) and button hover
+ */
+.d1 {
+  --d1-bg: #050d09;
+  --d1-surface: #0a1711;
+  --d1-deep: #030906;
+  --d1-text: #eef5f0;
+  --d1-accent: #3fbf7f;
+  --d1-accent-soft: #8fe0b5;
+  --d1-on-accent: #04100a;
+  --d1-green: #3fbf7f;
+  --d1-green-deep: #1d8a55;
+  --d1-green-bright: #a8ecc8;
+  color-scheme: dark;
+}
+.d1[data-theme="light"] {
+  --d1-bg: #ffffff;
+  --d1-surface: #f2f8f4;
+  --d1-deep: #e6f1ea;
+  --d1-text: #0f1a14;
+  --d1-accent: #15834f;
+  --d1-accent-soft: #0b5434;
+  --d1-on-accent: #ffffff;
+  --d1-green: #15834f;
+  --d1-green-deep: #0b5434;
+  --d1-green-bright: #36b877;
+  color-scheme: light;
+}
+/* Bright theme: secondary text (text-d1-text/NN) stays solid and dark instead of fading to light grey */
+.d1[data-theme="light"] [class*="text-d1-text/"] {
+  color: #2c3a32;
+}
+/* small green labels use the deeper green on white so they stay readable */
+.d1[data-theme="light"] .text-d1-accent {
+  color: var(--d1-accent-soft);
+}
+/* smooth fade when switching themes (base layer, so utility transitions still win) */
+@layer base {
+  .d1,
+  .d1 * {
+    transition-property: background-color, border-color, color, fill;
+    transition-duration: 0.5s;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* anchor links land below the fixed navbar */
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+/* Brand green shimmering gradient: logo wordmark and headline highlights */
+.text-green-gradient {
+  background: linear-gradient(100deg, var(--d1-green-deep) 0%, var(--d1-green) 40%, var(--d1-green-bright) 55%, var(--d1-green) 70%, var(--d1-green-deep) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Native date inputs: green-tinted calendar icon in the dark theme, default in the bright one */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(3) hue-rotate(95deg);
+  cursor: pointer;
+}
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* ---------- Shared animations ---------- */
+.marquee {
+  animation: marquee var(--marquee-speed, 28s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-pulse {
+  animation: ring-pulse 3.2s ease-out infinite;
+}
+@keyframes ring-pulse {
+  from {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .spin-slow,
+  .ring-pulse,
+  .text-green-gradient {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
