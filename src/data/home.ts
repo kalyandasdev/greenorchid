@@ -14,12 +14,15 @@ export const SPA_STATS = [
   { value: 24, suffix: "/7", label: "Fitness studio" },
 ];
 
+/** Real places near Hatigaon. Approximate drive times in normal traffic; check before publishing. */
 export const LANDMARKS = [
-  { name: "Central Station", time: "4 min walk" },
-  { name: "Old Town Square", time: "6 min walk" },
-  { name: "Opera House", time: "8 min walk" },
-  { name: "Shopping Boulevard", time: "3 min walk" },
-  { name: "Business District", time: "10 min walk" },
+  { name: "Assam Secretariat, Dispur", time: "~5 min drive" },
+  { name: "Ganeshguri", time: "~8 min drive" },
+  { name: "Srimanta Sankaradeva Kalakshetra", time: "~10 min drive" },
+  { name: "Basistha Temple", time: "~12 min drive" },
+  { name: "Guwahati Railway Station", time: "~25 min drive" },
+  { name: "Kamakhya Temple", time: "~35 min drive" },
+  { name: "LGBI Airport", time: "~50 min drive" },
 ];
 
 export const CONTACT = {

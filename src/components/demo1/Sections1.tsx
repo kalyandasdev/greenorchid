@@ -37,7 +37,7 @@ export function Intro1() {
             </h2>
             <p className="mt-6 max-w-lg leading-relaxed text-d1-text/65">
               Green Orchid rises thirty-two floors above Hatigaon, Guwahati. Inside: warm marble, soft light, staff who know your
-              name, and a garden of orchids that greets you in the lobby. Step outside and the whole city is a short walk
+              name, and a garden of orchids that greets you in the lobby. Step outside and the whole city is a short drive
               away.
             </p>
           </Reveal>
@@ -369,9 +369,9 @@ export function Location1() {
           <ul className="mt-8 border-t border-d1-text/10">
             {LANDMARKS.map((l, i) => (
               <Reveal key={l.name} delay={i * 0.06}>
-                <li className="flex items-center justify-between border-b border-d1-text/10 py-3.5">
-                  <span className="font-display text-xl font-bold text-d1-text/90">{l.name}</span>
-                  <span className="text-sm text-d1-accent-soft">{l.time}</span>
+                <li className="flex items-center justify-between gap-4 border-b border-d1-text/10 py-3.5">
+                  <span className="font-display text-lg font-bold leading-snug text-d1-text/90 sm:text-xl">{l.name}</span>
+                  <span className="shrink-0 text-sm text-d1-accent-soft">{l.time}</span>
                 </li>
               </Reveal>
             ))}
