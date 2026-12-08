@@ -6,7 +6,7 @@ import { D1_ROOT_ID, D1_THEME_KEY } from "./theme";
 type Theme = "dark" | "light";
 
 function readTheme(): Theme {
-  return document.getElementById(D1_ROOT_ID)?.dataset.theme === "light" ? "light" : "dark";
+  return document.getElementById(D1_ROOT_ID)?.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(onChange: () => void) {
@@ -19,7 +19,7 @@ function subscribe(onChange: () => void) {
 
 /** Sun / moon button that switches Demo 1 between its dark and bright colour themes. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   function toggle() {
