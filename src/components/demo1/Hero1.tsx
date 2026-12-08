@@ -37,7 +37,7 @@ export function Nav1() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.6, ease: EASE }}
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 light:border-b light:border-d1-text/10 light:bg-d1-bg light:backdrop-blur-none ${
-          solid ? "border-b border-d1-text/10 bg-d1-bg/80 backdrop-blur-xl" : "bg-transparent"
+          solid ? "border-b border-d1-text/10 bg-d1-bg/80 backdrop-blur-xl" : `bg-transparent ${open ? "" : "nav-over-hero"}`
         }`}
       >
         <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">

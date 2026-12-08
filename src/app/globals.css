@@ -67,9 +67,10 @@
 .d1[data-theme="light"] .text-d1-accent {
   color: var(--d1-accent-soft);
 }
-/* Phones: the hero keeps the cinematic dark look (full photo, light text) even in the bright theme */
+/* Phones: the hero (and the navbar over it) keep the cinematic dark look even in the bright theme */
 @media (max-width: 767.98px) {
-  .d1[data-theme="light"] .hero-dark {
+  .d1[data-theme="light"] .hero-dark,
+  .d1[data-theme="light"] .nav-over-hero {
     --d1-bg: #050d09;
     --d1-surface: #0a1711;
     --d1-deep: #030906;
@@ -81,6 +82,11 @@
     --d1-green-deep: #1d8a55;
     --d1-green-bright: #a8ecc8;
     color-scheme: dark;
+  }
+  /* navbar sits see-through over the photo until the page scrolls (or the menu opens) */
+  .d1[data-theme="light"] .nav-over-hero {
+    background-color: transparent;
+    border-bottom-color: transparent;
   }
   .d1[data-theme="light"] .hero-dark [class*="text-d1-text/"] {
     color: #d3e3da;
