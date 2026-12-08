@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { PHOTOS } from "@/data/photos";
+import { CONTACT } from "@/data/home";
 import Logo from "@/components/ui/Logo";
 import BookingBar from "@/components/hero/BookingBar";
 import ThemeToggle from "./ThemeToggle";
@@ -61,25 +62,102 @@ export function Nav1() {
               Reserve
             </a>
             <button
+              type="button"
               onClick={() => setOpen((o) => !o)}
-              className="text-sm uppercase tracking-[0.2em] text-d1-text md:hidden"
               aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-d1-text/20 text-d1-text transition-colors hover:border-d1-accent md:hidden"
             >
-              {open ? "Close" : "Menu"}
+              <span className={`absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3.5px]"}`} />
+              <span className={`absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3.5px]"}`} />
             </button>
           </div>
         </nav>
       </motion.header>
-      {open && (
-        <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-7 bg-d1-bg/95 backdrop-blur-xl light:bg-d1-bg md:hidden">
-          {[...LINKS, { href: "#book", label: "Reserve" }].map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-display text-4xl font-bold text-d1-text">
-              {l.label}
-            </a>
-          ))}
-        </div>
-      )}
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>
+  );
+}
+
+/** Full-height mobile menu that slides down under the navbar. */
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // lock page scroll and close on Escape while open
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          id="mobile-menu"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: EASE }}
+          className="fixed inset-x-0 top-18 bottom-0 z-40 flex flex-col overflow-y-auto border-t border-d1-text/10 bg-d1-bg px-6 pb-8 pt-6 md:hidden"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-d1-accent">Explore</p>
+          <ul className="mt-3">
+            {LINKS.map((l, i) => (
+              <motion.li
+                key={l.href}
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.05 + i * 0.05, ease: EASE }}
+                className="border-b border-d1-text/10"
+              >
+                <a href={l.href} onClick={onClose} className="group flex items-center gap-4 py-4">
+                  <span className="w-6 text-xs font-bold tabular-nums text-d1-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex-1 font-display text-2xl font-bold text-d1-text transition-colors group-hover:text-d1-accent-soft">{l.label}</span>
+                  <span aria-hidden className="text-d1-text/40 transition-transform group-hover:translate-x-1 group-hover:text-d1-accent-soft">
+                    →
+                  </span>
+                </a>
+              </motion.li>
+            ))}
+          </ul>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
+            className="mt-auto pt-8"
+          >
+            <a
+              href="#book"
+              onClick={onClose}
+              className="flex w-full items-center justify-center rounded-full bg-d1-accent py-4 text-sm font-bold uppercase tracking-[0.2em] text-d1-on-accent transition-colors hover:bg-d1-accent-soft"
+            >
+              Reserve your stay
+            </a>
+            <div className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-d1-surface p-4 text-sm">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-d1-accent">Call us</p>
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="mt-1 block font-semibold text-d1-text">
+                  {CONTACT.phone}
+                </a>
+              </div>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-d1-accent">Find us</p>
+                <a href="#location" onClick={onClose} className="mt-1 block font-semibold leading-snug text-d1-text">
+                  Hatigaon, Guwahati
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

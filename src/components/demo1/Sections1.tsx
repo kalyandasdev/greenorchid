@@ -127,7 +127,7 @@ export function Suites1() {
                       {s.size} m² · {s.guests} guests
                     </span>
                     <span className="text-d1-accent-soft">
-                      from ${s.price.toLocaleString("en-US")}
+                      from ₹{s.price.toLocaleString("en-IN")}
                     </span>
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export function Spa1() {
                   </div>
                   <p className="shrink-0 text-right text-sm text-d1-text/70">
                     {t.duration} min
-                    <span className="block text-d1-accent-soft">${t.price}</span>
+                    <span className="block text-d1-accent-soft">₹{t.price.toLocaleString("en-IN")}</span>
                   </p>
                 </li>
               ))}
@@ -329,7 +329,8 @@ export function Location1() {
   return (
     <section id="location" className="bg-d1-bg pb-14 md:pb-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-d1-text/10 bg-d1-surface shadow-xl shadow-black/10">
+        <Reveal className="relative rounded-[1.75rem] border-2 border-d1-accent bg-d1-surface p-2 shadow-2xl shadow-black/20">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-d1-text/15">
           {/* Google Maps embed; in the dark theme the map is colour-inverted to match the page */}
           <iframe
             title="Map: Green Orchid, Hatigaon, Guwahati"
@@ -339,6 +340,11 @@ export function Location1() {
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
+          </div>
+          {/* label badge */}
+          <span className="pointer-events-none absolute -top-3.5 left-6 rounded-full bg-d1-accent px-4 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-d1-on-accent shadow-md">
+            Green Orchid · Hatigaon
+          </span>
         </Reveal>
         <div>
           <Reveal>
@@ -385,7 +391,7 @@ export function Footer1() {
       <div className="relative py-24 text-center md:py-32">
         <ParallaxImage src={PHOTOS.bar} alt="" />
         <div className="absolute inset-0 bg-d1-bg/75 light:hidden" />
-        <Reveal className="relative mx-auto max-w-3xl px-5 light:mx-5 light:rounded-3xl light:bg-d1-bg light:py-12 light:shadow-2xl light:shadow-black/15 sm:light:mx-auto">
+        <Reveal className="relative mx-auto max-w-3xl px-5 light:mx-5 light:rounded-3xl light:border light:border-white/60 light:bg-white/65 light:py-12 light:shadow-2xl light:shadow-black/25 light:backdrop-blur-xl light:backdrop-saturate-150 sm:light:mx-auto">
           <LogoMark className="mx-auto mb-6 h-16 w-16" />
           <h2 className="font-display text-[clamp(2.2rem,4.8vw,4rem)] font-extrabold leading-[1.08] tracking-tight text-d1-text">
             Your evening <em className="text-green-gradient">begins here.</em>
@@ -394,47 +400,188 @@ export function Footer1() {
             <a href="#book" className="rounded-full bg-d1-accent px-8 py-3.5 text-sm font-semibold text-d1-on-accent hover:bg-d1-accent-soft">
               Reserve your stay
             </a>
-            <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="rounded-full border border-d1-text/30 px-8 py-3.5 text-sm text-d1-text hover:border-d1-accent hover:text-d1-accent-soft">
+            <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="rounded-full border border-d1-text/30 px-8 py-3.5 text-sm text-d1-text hover:border-d1-accent hover:text-d1-accent-soft light:bg-white/50">
               Call the concierge
             </a>
           </div>
         </Reveal>
       </div>
-      <div className="bg-d1-deep">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-4">
-          <div>
-            <Logo size="sm" />
-            <p className="mt-4 text-sm text-d1-text/50">Luxury hotel &amp; residences in the heart of the city.</p>
-          </div>
-          <div className="text-sm text-d1-text/60">
-            <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-d1-accent">Visit</p>
-            {CONTACT.address.map((a) => (
-              <p key={a}>{a}</p>
-            ))}
-          </div>
-          <div className="text-sm text-d1-text/60">
-            <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-d1-accent">Contact</p>
-            <p>{CONTACT.phone}</p>
-            <p>{CONTACT.email}</p>
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              // TODO: connect to the newsletter service
-              setSent(true);
-            }}
-          >
-            <label htmlFor="news1" className="mb-3 block text-[10px] uppercase tracking-[0.3em] text-d1-accent">
-              Newsletter
-            </label>
-            <div className="flex border-b border-d1-text/20">
-              <input id="news1" type="email" required placeholder="Your email" className="flex-1 bg-transparent py-2 text-sm text-d1-text placeholder:text-d1-text/35 focus:outline-none" />
-              <button className="text-sm text-d1-accent-soft">{sent ? "Thank you ✓" : "Join"}</button>
+      {/* footer body: always deep brand green; local palette vars keep the logo light on it in both themes */}
+      <div className="relative overflow-hidden bg-[#04170f] text-[#eef5f0] [--d1-green-bright:#a8ecc8] [--d1-green-deep:#1d8a55] [--d1-green:#3fbf7f] [--d1-text:#eef5f0]">
+        {/* soft green glows */}
+        <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#1d8a55]/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[#3fbf7f]/15 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          {/* newsletter card */}
+          <Reveal className="relative -mb-2 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-gradient-to-br from-[#15834f] via-[#1d8a55] to-[#0b5434] p-7 shadow-2xl shadow-black/30 md:mt-14 md:flex-row md:items-center md:p-10 mt-12">
+            <div className="max-w-md">
+              <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#c9f2dc]">Newsletter</p>
+              <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight md:text-3xl">Members&apos; offers, before anyone else.</h3>
+              <p className="mt-2 text-sm text-[#d8efe2]">Seasonal rates, chef&apos;s table nights and spa days. One short email a month.</p>
             </div>
-          </form>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                // TODO: connect to the newsletter service
+                setSent(true);
+              }}
+              className="flex w-full max-w-md items-center gap-2 rounded-full bg-white p-1.5 shadow-lg"
+            >
+              <label htmlFor="news1" className="sr-only">
+                Your email
+              </label>
+              <input
+                id="news1"
+                type="email"
+                required
+                placeholder="Your email address"
+                className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-[#0f1a14] placeholder:text-[#6b7d72] focus:outline-none"
+              />
+              <button className="shrink-0 rounded-full bg-[#04170f] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0b5434]">
+                {sent ? "Subscribed ✓" : "Subscribe"}
+              </button>
+            </form>
+          </Reveal>
+
+          {/* columns */}
+          <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+            <div>
+              <Logo size="sm" />
+              <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#a9c4b5]">
+                A quiet, green retreat in the heart of Guwahati. Thirty-two floors of rooms, dining and calm.
+              </p>
+              <div className="mt-6 flex gap-2.5">
+                {SOCIALS.map((s) => (
+                  <a
+                    key={s.label}
+                    href="#"
+                    aria-label={s.label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-[#2f5c46] text-[#cfe3d8] transition-all hover:-translate-y-0.5 hover:border-[#3fbf7f] hover:bg-[#3fbf7f] hover:text-[#04170f]"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]">
+                      {s.icon}
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className={footHead}>Explore</p>
+              <ul className="space-y-2.5 text-sm">
+                {FOOT_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="group inline-flex items-center text-[#cfe3d8] transition-colors hover:text-[#a8ecc8]">
+                      <span className="h-px w-0 bg-[#3fbf7f] transition-all group-hover:mr-2 group-hover:w-3" />
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className={footHead}>Visit</p>
+              <div className="flex gap-3 text-sm text-[#cfe3d8]">
+                <FootIcon d={<><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></>} />
+                <div>
+                  {CONTACT.address.map((a) => (
+                    <p key={a}>{a}</p>
+                  ))}
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${CONTACT.map.lat},${CONTACT.map.lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-block font-bold text-[#3fbf7f] hover:text-[#a8ecc8]"
+                  >
+                    Get directions →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p className={footHead}>Contact</p>
+              <ul className="space-y-3 text-sm text-[#cfe3d8]">
+                <li className="flex items-center gap-3">
+                  <FootIcon d={<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />} />
+                  <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="hover:text-[#a8ecc8]">
+                    {CONTACT.phone}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <FootIcon d={<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>} />
+                  <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-[#a8ecc8]">
+                    {CONTACT.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <FootIcon d={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>} />
+                  Reception open 24/7
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <p className="border-t border-d1-text/5 py-5 text-center text-xs text-d1-text/35">© 2027 Green Orchid Hotel &amp; Residences</p>
+
+        {/* giant wordmark */}
+        <p
+          aria-hidden
+          className="pointer-events-none relative select-none text-center font-display text-[15vw] font-black leading-[0.8] tracking-tight text-transparent [-webkit-text-stroke:1px_#1f4a36] lg:text-[12.5rem]"
+        >
+          GREEN ORCHID
+        </p>
+
+        {/* bottom bar */}
+        <div className="relative border-t border-[#163a2a]">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-xs text-[#8fae9e] sm:flex-row sm:px-8">
+            <p>© 2026 Green Orchid Hotel &amp; Residences. All rights reserved.</p>
+            <div className="flex items-center gap-5">
+              <a href="#" className="hover:text-[#a8ecc8]">
+                Privacy
+              </a>
+              <a href="#" className="hover:text-[#a8ecc8]">
+                Terms
+              </a>
+              <a
+                href="#top"
+                aria-label="Back to top"
+                className="grid h-9 w-9 place-items-center rounded-full bg-[#3fbf7f] text-base font-black text-[#04170f] transition-transform hover:-translate-y-1"
+              >
+                ↑
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
+  );
+}
+
+const footHead = "mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#3fbf7f]";
+
+const FOOT_LINKS = [
+  { href: "#suites", label: "Rooms & suites" },
+  { href: "#dining", label: "Dining" },
+  { href: "#spa", label: "Spa & wellness" },
+  { href: "#services", label: "Services" },
+  { href: "#location", label: "Location" },
+];
+
+const SOCIALS = [
+  { label: "Instagram", icon: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></> },
+  { label: "Facebook", icon: <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" /> },
+  { label: "YouTube", icon: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9 5 3-5 3z" /></> },
+  { label: "WhatsApp", icon: <><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1 2 1-.5 1.5c-3 .5-7-3.5-6.5-6.5L11 8.5l1 2z" /></> },
+];
+
+function FootIcon({ d }: { d: React.ReactNode }) {
+  return (
+    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0c2f20] text-[#3fbf7f]">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        {d}
+      </svg>
+    </span>
   );
 }

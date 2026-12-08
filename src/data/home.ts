@@ -1,10 +1,10 @@
 /** Placeholder content for the home page sections. Edit freely. */
 
 export const TREATMENTS = [
-  { name: "Signature Orchid Massage", detail: "Warm oils, slow pressure, full body", duration: 90, price: 210 },
-  { name: "Gold Radiance Facial", detail: "Brightening facial with 24k gold serum", duration: 60, price: 165 },
-  { name: "Hot Stone Ritual", detail: "Basalt stones to release deep tension", duration: 75, price: 185 },
-  { name: "Couples' Sky Suite", detail: "Side-by-side massage above the city", duration: 120, price: 390 },
+  { name: "Signature Orchid Massage", detail: "Warm oils, slow pressure, full body", duration: 90, price: 4500 },
+  { name: "Gold Radiance Facial", detail: "Brightening facial with 24k gold serum", duration: 60, price: 3500 },
+  { name: "Hot Stone Ritual", detail: "Basalt stones to release deep tension", duration: 75, price: 4000 },
+  { name: "Couples' Sky Suite", detail: "Side-by-side massage above the city", duration: 120, price: 8500 },
 ];
 
 export const SPA_STATS = [

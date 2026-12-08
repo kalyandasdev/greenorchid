@@ -4,7 +4,7 @@ export type Suite = {
   name: string;
   tagline: string;
   description: string;
-  price: number; // per night, USD
+  price: number; // per night, INR
   size: number; // m²
   guests: number;
   bed: string;
@@ -19,7 +19,7 @@ export const SUITES: Suite[] = [
     tagline: "City-view retreat",
     description:
       "A calm, light-filled room with a hand-stitched king bed, a writing desk by the window and a marble rain shower.",
-    price: 340,
+    price: 8500,
     size: 42,
     guests: 2,
     bed: "King bed",
@@ -32,7 +32,7 @@ export const SUITES: Suite[] = [
     tagline: "The city at your window",
     description:
       "Floor-to-ceiling glass over the main avenue, a separate living room and a freestanding stone bathtub that faces the city lights.",
-    price: 520,
+    price: 12500,
     size: 68,
     guests: 3,
     bed: "King + sofa bed",
@@ -45,7 +45,7 @@ export const SUITES: Suite[] = [
     tagline: "Above the city lights",
     description:
       "High-floor corner suite with wraparound windows, a lounge for twilight cocktails and access to the club lounge.",
-    price: 780,
+    price: 18000,
     size: 96,
     guests: 4,
     bed: "King + twin room",
@@ -58,7 +58,7 @@ export const SUITES: Suite[] = [
     tagline: "The crown of Green Orchid",
     description:
       "The whole top floor: a private terrace, a grand piano, a dining room for ten and a chauffeur at your disposal.",
-    price: 2400,
+    price: 45000,
     size: 240,
     guests: 6,
     bed: "3 bedrooms",
