@@ -122,10 +122,10 @@ export default function Logo({ size = "md", delay = 0 }: { size?: "md" | "sm"; d
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.9, delay: delay + 0.5, ease: EASE }}
       >
-        <span className={`font-display font-black tracking-[0.16em] ${md ? "text-xl" : "text-lg"}`}>
+        <span className={`whitespace-nowrap font-display font-black tracking-[0.12em] sm:tracking-[0.16em] ${md ? "text-lg sm:text-xl" : "text-lg"}`}>
           <span className="text-green-gradient">GREEN</span> <span className="text-d1-text">ORCHID</span>
         </span>
-        <span className={`mt-1 font-bold uppercase tracking-[0.42em] text-d1-green ${md ? "text-[8.5px]" : "text-[8px]"}`}>
+        <span className={`mt-1 whitespace-nowrap font-bold uppercase tracking-[0.32em] sm:tracking-[0.42em] text-d1-green ${md ? "text-[8.5px]" : "text-[8px]"}`}>
           Hotel &amp; Residences
         </span>
       </motion.span>

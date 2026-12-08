@@ -67,6 +67,28 @@
 .d1[data-theme="light"] .text-d1-accent {
   color: var(--d1-accent-soft);
 }
+/* Phones: the hero keeps the cinematic dark look (full photo, light text) even in the bright theme */
+@media (max-width: 767.98px) {
+  .d1[data-theme="light"] .hero-dark {
+    --d1-bg: #050d09;
+    --d1-surface: #0a1711;
+    --d1-deep: #030906;
+    --d1-text: #eef5f0;
+    --d1-accent: #3fbf7f;
+    --d1-accent-soft: #8fe0b5;
+    --d1-on-accent: #04100a;
+    --d1-green: #3fbf7f;
+    --d1-green-deep: #1d8a55;
+    --d1-green-bright: #a8ecc8;
+    color-scheme: dark;
+  }
+  .d1[data-theme="light"] .hero-dark [class*="text-d1-text/"] {
+    color: #d3e3da;
+  }
+  .d1[data-theme="light"] .hero-dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(3) hue-rotate(95deg);
+  }
+}
 /* smooth fade when switching themes (base layer, so utility transitions still win) */
 @layer base {
   .d1,

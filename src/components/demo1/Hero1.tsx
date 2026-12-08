@@ -184,11 +184,11 @@ export default function Hero1() {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} id="top" className="relative flex min-h-[560px] h-svh flex-col overflow-hidden bg-d1-bg">
+    <section ref={ref} id="top" className="hero-dark relative flex min-h-[560px] h-svh flex-col overflow-hidden bg-d1-bg">
       {/* photo with a slow "camera push" and scroll parallax */}
       <motion.div
         style={{ y: reduce ? 0 : y }}
-        className="absolute inset-0 light:transform-none! light:top-auto light:h-[34%] light:overflow-hidden md:light:inset-y-0 md:light:top-18 md:light:left-1/2 md:light:h-auto md:light:rounded-bl-[3rem]"
+        className="absolute inset-0 md:light:transform-none! md:light:overflow-hidden md:light:inset-y-0 md:light:top-18 md:light:left-1/2 md:light:h-auto md:light:rounded-bl-[3rem]"
       >
         <motion.div
           className="absolute inset-0"
@@ -207,15 +207,15 @@ export default function Hero1() {
           />
         </motion.div>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-r from-d1-bg/95 via-d1-bg/55 to-transparent light:hidden" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-d1-bg via-d1-bg/60 to-transparent light:hidden" />
+      <div className="absolute inset-0 bg-gradient-to-r from-d1-bg/95 via-d1-bg/55 to-transparent md:light:hidden" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-d1-bg via-d1-bg/60 to-transparent md:light:hidden" />
 
       <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-20 sm:px-8">
         <motion.p
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.3, ease: EASE }}
-          className="mb-6 flex items-center gap-4 text-xs uppercase tracking-[0.35em] text-d1-accent-soft"
+          className="mb-6 flex items-center gap-4 whitespace-nowrap text-[11px] uppercase tracking-[0.25em] text-d1-accent-soft sm:text-xs sm:tracking-[0.35em]"
         >
           <span className="h-px w-12 bg-d1-accent" /> Luxury hotel · City centre
         </motion.p>
@@ -242,7 +242,7 @@ export default function Hero1() {
           <a href="#suites" className="rounded-full bg-d1-accent px-8 py-3.5 text-sm font-semibold text-d1-on-accent transition-colors hover:bg-d1-accent-soft">
             Explore suites
           </a>
-          <a href="#dining" className="group flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-d1-text/80 hover:text-d1-accent-soft">
+          <a href="#dining" className="group hidden items-center gap-3 text-sm uppercase tracking-[0.2em] text-d1-text/80 hover:text-d1-accent-soft sm:flex">
             Discover <span className="h-px w-10 bg-current transition-all group-hover:w-16" />
           </a>
         </motion.div>
